@@ -13,7 +13,7 @@ function ReportItem() {
     setError('');
     try {
       await createItem(form);
-      navigate('/browse');
+      navigate('/browse', { state: { message: 'Report submitted successfully.' } });
     } catch (err) {
       setError(err.message);
     } finally {

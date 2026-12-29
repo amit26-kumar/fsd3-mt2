@@ -21,6 +21,7 @@ function Dashboard() {
     <main className="page">
       <div className="page-heading"><div><span className="eyebrow">Overview</span><h1>Campus Dashboard</h1></div></div>
       {error && <div className="error-message">{error}</div>}
+      {!stats && !error && <div className="empty-state">Loading dashboard...</div>}
       <div className="stat-grid">
         {cards.map(([label, value]) => (
           <section className="stat-card" key={label}><strong>{value}</strong><span>{label}</span></section>

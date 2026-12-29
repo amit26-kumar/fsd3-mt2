@@ -8,6 +8,7 @@ function ItemDetails() {
   const [item, setItem] = useState(null);
   const [error, setError] = useState('');
   const [saving, setSaving] = useState(false);
+  const [message, setMessage] = useState('');
 
   useEffect(() => {
     getItem(id).then(setItem).catch((err) => setError(err.message));
@@ -16,8 +17,10 @@ function ItemDetails() {
   const changeStatus = async (status) => {
     setSaving(true);
     setError('');
+    setMessage('');
     try {
       setItem(await updateItem(id, { status }));
+      setMessage('Status updated successfully.');
     } catch (err) {
       setError(err.message);
     } finally {
@@ -25,12 +28,14 @@ function ItemDetails() {
     }
   };
 
-  if (error) return <main className="page"><div className="error-message">{error}</div><Link to="/browse">Back to Browse</Link></main>;
+  if (error && !item) return <main className="page"><div className="error-message">{error}</div><Link to="/browse">Back to Browse</Link></main>;
   if (!item) return <main className="page"><div className="empty-state">Loading item details...</div></main>;
 
   return (
     <main className="page narrow-page">
       <Link className="back-link" to="/browse">← Back to Browse</Link>
+      {error && <div className="error-message" role="alert">{error}</div>}
+      {message && <div className="success-message" role="status">{message}</div>}
       <article className="details-card">
         <div className="card-top"><span className="type-label">{item.reportType}</span><StatusBadge status={item.status} /></div>
         <h1>{item.itemName}</h1>
